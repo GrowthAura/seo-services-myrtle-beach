@@ -103,7 +103,6 @@
     flex-direction: column;
     align-items: center;
   }
-  .contact .flag { margin-bottom: 34px; }
   .contact h2 {
     color: #ef4a1d;
     font-size: clamp(34px, 4.5vw, 46px);
@@ -188,12 +187,11 @@
   .chat-panel {
     position: fixed;
     right: 22px;
-    bottom: 96px;
+    bottom: 16px;
     z-index: 60;
     width: 400px;
     max-width: calc(100vw - 32px);
-    max-width: calc(100vw - 32px);
-    max-height: min(740px, calc(100vh - 120px));
+    max-height: min(740px, calc(100vh - 32px));
     background: #111;
     border: 1px solid #2b2b2b;
     border-radius: 20px;
@@ -207,16 +205,16 @@
   @keyframes chatIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .chat-head {
     background: linear-gradient(180deg, #0d1b26, #000);
-    padding: 10px 16px 10px;
+    padding: 8px 16px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 6px;
+    gap: 4px;
     border-bottom: 1px solid #222;
     position: relative;
   }
-  .chat-avatar { width: 60px; height: auto; border-radius: 18px; object-fit: cover; flex: none; border: 2px solid #2ea3e6; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .chat-avatar { width: 54px; height: auto; border-radius: 18px; object-fit: cover; flex: none; border: 2px solid #2ea3e6; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .chat-head .t { flex: 1; }
   .chat-head .t b { display: block; color: #2ea3e6; font-size: 16px; letter-spacing: .5px; }
   .chat-head .t span { display: block; color: #aaa; font-size: 12px; line-height: 1.5; }
@@ -231,8 +229,8 @@
   @media (prefers-reduced-motion: reduce) { .wave, .chat-avatar, .chat-btn.has-badge::after, .typing span { animation: none !important; } }
   .chat-close { background: none; border: none; color: #aaa; font-size: 22px; cursor: pointer; line-height: 1; padding: 4px; position: absolute; top: 10px; right: 12px; }
   .chat-close:hover { color: #fff; }
-  .chat-body { padding: 10px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
-  .msg { max-width: 92%; padding: 9px 12px; border-radius: 12px; font-size: 14px; line-height: 1.55; animation: msgIn .3s ease both; }
+  .chat-body { padding: 8px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .msg { max-width: 92%; padding: 7px 12px; border-radius: 12px; font-size: 14px; line-height: 1.55; animation: msgIn .3s ease both; }
   @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   .msg.bot { background: #222; color: #fff; align-self: flex-start; border-bottom-left-radius: 4px; }
   .typing { display: flex; gap: 4px; padding: 12px 14px; }
@@ -247,29 +245,29 @@
   .action-btn { flex: 1; text-align: center; border-radius: 999px; padding: 8px 10px; font-size: 13px; text-decoration: none; white-space: nowrap; }
   .action-btn.wa { background: #25d366; color: #fff; }
   .action-btn.mail { background: #2ea3e6; color: #fff; }
-  .book-btn { display: block; width: fit-content; margin: 4px auto 0; text-align: center; border: 1px solid #2ea3e6; color: #2ea3e6; border-radius: 999px; padding: 8px 18px; font-size: 13px; text-decoration: none; }
+  .book-btn { display: block; width: fit-content; margin: 4px auto 0; text-align: center; border: 1px solid #2ea3e6; color: #2ea3e6; border-radius: 999px; padding: 7px 18px; font-size: 13px; text-decoration: none; }
   .book-btn:hover { background: #2ea3e6; color: #fff; }
-  .chat-done .book-btn { margin-top: 10px; }
+  .chat-done .book-btn { margin-top: 6px; }
   .social-row { display: flex; gap: 10px; align-self: flex-start; padding: 2px 0; }
-  .social-btn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #333; background: #1a1a1a; }
+  .social-btn { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #333; background: #1a1a1a; }
   .social-btn svg { width: 20px; height: 20px; }
   .social-btn.li svg { fill: #0a66c2; }
   .social-btn.fb svg { fill: #1877f2; }
   .social-btn.wa svg { fill: #25d366; }
   .social-btn:hover { border-color: #2ea3e6; }
-  .chat-form { display: flex; flex-direction: column; gap: 5px; padding: 8px 14px 10px; border-top: 1px solid #222; }
+  .chat-form { display: flex; flex-direction: column; gap: 4px; padding: 6px 14px 8px; border-top: 1px solid #222; }
   .chat-form[hidden] { display: none; }
   .chat-form label { font-size: 12px; color: #aaa; letter-spacing: .4px; }
-  .chat-form input, .chat-form textarea { background: #222; color: #fff; border: 1px solid #333; border-radius: 8px; padding: 9px 11px; font-size: 16px; outline: none; font-family: inherit; resize: vertical; }
+  .chat-form input, .chat-form textarea { background: #222; color: #fff; border: 1px solid #333; border-radius: 8px; padding: 7px 11px; font-size: 16px; outline: none; font-family: inherit; resize: vertical; }
   .chat-form input:focus, .chat-form textarea:focus { border-color: #2ea3e6; }
   .form-error { color: #ff7a7a; font-size: 13px; margin: 2px 0 0; }
   .form-error[hidden] { display: none; }
-  .send-btn { margin-top: 6px; background: linear-gradient(180deg, #3db2f0, #1b7fd4); color: #fff; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; cursor: pointer; box-shadow: 0 6px 18px rgba(46,163,230,.35); }
+  .send-btn { margin-top: 6px; background: linear-gradient(180deg, #3db2f0, #1b7fd4); color: #fff; border: none; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; box-shadow: 0 6px 18px rgba(46,163,230,.35); }
   .send-btn:hover { background: #4db2ec; }
-  .chat-done { padding: 14px; border-top: 1px solid #222; }
-  .chat-done p { font-size: 14px; line-height: 1.55; margin-bottom: 10px; }
+  .chat-done { padding: 10px 14px; border-top: 1px solid #222; }
+  .chat-done p { font-size: 14px; line-height: 1.55; margin-bottom: 8px; }
   .chat-done p b { color: #2ea3e6; }
-  .chat-done .fine { color: #aaa; font-size: 12.5px; margin: 10px 0 0; }
+  .chat-done .fine { color: #aaa; font-size: 12.5px; margin: 8px 0 0; }
   @media (max-width: 640px) {
     .hero { padding: 64px 16px 84px; background-position: center 20%; }
     .flag { width: 88px; margin-bottom: 30px; }
@@ -280,8 +278,8 @@
     .contact address { margin-bottom: 40px; }
     .about { padding: 84px 16px 96px; }
     .chat-btn { right: 16px; bottom: 16px; }
-    .chat-panel { right: 16px; bottom: 88px; max-height: min(740px, calc(100dvh - 110px)); }
-    .chat-avatar { width: 56px; height: auto; }
+    .chat-panel { right: 16px; bottom: 16px; max-height: min(740px, calc(100dvh - 32px)); }
+    .chat-avatar { width: 50px; height: auto; }
     .chat-body { min-height: 0; }
   }
 </style>
@@ -315,7 +313,6 @@
   </section>
 
   <section class="contact">
-    <img class="flag" src="/assets/us-flag.svg" alt="United States flag" width="118" height="62">
     <h2>Contact Us</h2>
     <h3>seo in myrtle beach</h3>
     <address>
@@ -337,7 +334,7 @@
   </div>
   <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with SEO in Myrtle Beach">
     <div class="chat-head">
-      <div class="avatar-wrap"><img class="chat-avatar" src="assets/noorullah.jpg" alt="Noorullah" width="60" height="82"><span class="avatar-dot"></span><span class="wave" aria-hidden="true">👋</span></div>
+      <div class="avatar-wrap"><img class="chat-avatar" src="assets/noorullah.jpg" alt="Noorullah" width="54" height="74"><span class="avatar-dot"></span><span class="wave" aria-hidden="true">👋</span></div>
       <div class="t"><b>Noorullah</b><span>SEO in Myrtle Beach</span><span>Online, replies instantly</span></div>
       <button class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
     </div>
@@ -409,6 +406,7 @@
     panel.scrollTop = 0;
     panel.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
+    btn.style.display = 'none';
     teaser.hidden = true;
     btn.classList.remove('has-badge');
     badge.hidden = true;
@@ -418,10 +416,12 @@
   function closeChat() {
     panel.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
+    btn.style.display = '';
     if (!done.hidden) {
       form.reset();
       form.hidden = false;
       done.hidden = true;
+      document.querySelector('#chatBody .book-btn').style.display = '';
     }
   }
   btn.addEventListener('click', function () {
@@ -458,6 +458,7 @@
       encodeURIComponent('SEO enquiry - Myrtle Beach') + '&body=' + encodeURIComponent(text);
     form.hidden = true;
     done.hidden = false;
+    document.querySelector('#chatBody .book-btn').style.display = 'none';
   });
 })();
 </script>
