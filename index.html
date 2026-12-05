@@ -242,7 +242,7 @@
   .social-row[hidden] { display: none; }
   .msg a { color: #2ea3e6; }
   .chat-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .action-btn { flex: 1; text-align: center; border-radius: 999px; padding: 8px 10px; font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .action-btn { flex: 1; text-align: center; border-radius: 999px; padding: 8px 10px; font-size: 13px; text-decoration: none; white-space: nowrap; border: none; font: inherit; cursor: pointer; }
   .action-btn.wa { background: #25d366; color: #fff; }
   .action-btn.mail { background: #2ea3e6; color: #fff; }
   .book-btn { display: block; width: fit-content; margin: 4px auto 0; text-align: center; border: 1px solid #2ea3e6; color: #2ea3e6; border-radius: 999px; padding: 7px 18px; font-size: 13px; text-decoration: none; }
@@ -259,6 +259,9 @@
   .chat-form[hidden] { display: none; }
   .chat-form label { font-size: 12px; color: #aaa; letter-spacing: .4px; }
   .chat-form input, .chat-form textarea { background: #222; color: #fff; border: 1px solid #333; border-radius: 8px; padding: 7px 11px; font-size: 16px; outline: none; font-family: inherit; resize: vertical; }
+  .chat-form textarea { resize: none; max-height: 120px; }
+  @media (max-height: 800px) { .chat-form textarea { max-height: 100px; } }
+  @media (max-height: 700px) { .chat-form textarea { max-height: 64px; } }
   .chat-form input:focus, .chat-form textarea:focus { border-color: #2ea3e6; }
   .form-error { color: #ff7a7a; font-size: 13px; margin: 2px 0 0; }
   .form-error[hidden] { display: none; }
@@ -360,7 +363,7 @@
       <p><b>Thank you! Your details have been sent to Noorullah.</b><br>He'll get back to you soon.</p>
       <div class="chat-actions">
         <a class="action-btn wa" id="doneWa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a class="action-btn mail" id="doneMail" href="#">Send by Email</a>
+        <button type="button" class="action-btn mail" id="doneMail">Send by Email</button>
       </div>
       <a class="book-btn" href="https://calendly.com/noorullah-mian0/seo-consultation" target="_blank" rel="noopener">Book a meeting</a>
       <p class="fine">Tap WhatsApp or Email above, your message is addressed to Noorullah and ready to go.</p>
@@ -391,6 +394,56 @@
   var socials = document.getElementById('greetSocials');
   var help = document.getElementById('greetHelp');
 
+  // Message box grows as you type (up to ~120px), so the whole message stays visible
+  function growMsg() {
+    var maxH = parseInt(getComputedStyle(msg).maxHeight, 10) || 120;
+    msg.style.height = 'auto';
+    msg.style.height = Math.min(msg.scrollHeight + 2, maxH) + 'px';
+  }
+  msg.addEventListener('input', growMsg);
+  // Panel rises above the on-screen keyboard so the typing field is never covered
+  function raiseForKeyboard() {
+    var vv = window.visualViewport;
+    if (!vv || !panel.classList.contains('open')) { panel.style.bottom = ''; return; }
+    var kb = window.innerHeight - vv.height;
+    var focused = document.activeElement === email || document.activeElement === wa || document.activeElement === msg;
+    if (focused && kb > 40) {
+      panel.style.bottom = (kb + 16) + 'px';
+    } else {
+      panel.style.bottom = '';
+    }
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', raiseForKeyboard);
+    window.visualViewport.addEventListener('scroll', raiseForKeyboard);
+  }
+  panel.addEventListener('focusin', raiseForKeyboard);
+  panel.addEventListener('focusout', function () { setTimeout(raiseForKeyboard, 60); });
+
+  // "Send by Email" sends immediately (no mail app) - same send as the form submit
+  var emailState = 'idle'; // idle | sending | sent | failed
+  var emailPromise = null;
+  var lastEm = '', lastWa = '', lastMsg = '';
+  function sendLeadEmail(em, w, m) {
+    return fetch('https://formsubmit.co/ajax/noorullah.mian0@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: em, whatsapp: w || '(not given)', message: m, _subject: 'New SEO enquiry - Myrtle Beach', _template: 'table', _captcha: 'false' })
+    }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.success === 'true'); }).catch(function () { return false; });
+  }
+  function setMailBtn() {
+    if (emailState === 'sent') { doneMail.textContent = 'Email sent ✓'; doneMail.disabled = true; }
+    else if (emailState === 'sending') { doneMail.textContent = 'Sending...'; doneMail.disabled = true; }
+    else { doneMail.textContent = 'Send by Email'; doneMail.disabled = false; }
+  }
+  doneMail.addEventListener('click', function () {
+    if (emailState === 'sent') { setMailBtn(); return; }
+    if (emailState === 'sending') { setMailBtn(); if (emailPromise) { emailPromise.then(setMailBtn); } return; }
+    emailState = 'sending'; setMailBtn();
+    emailPromise = sendLeadEmail(lastEm, lastWa, lastMsg);
+    emailPromise.then(function (ok) { emailState = ok ? 'sent' : 'failed'; setMailBtn(); });
+  });
+
   function greet() {
     if (greeted) { return; }
     greeted = true;
@@ -419,6 +472,8 @@
     btn.style.display = '';
     if (!done.hidden) {
       form.reset();
+      msg.style.height = '';
+      emailState = 'idle'; emailPromise = null; setMailBtn();
       form.hidden = false;
       done.hidden = true;
       document.querySelector('#chatBody .book-btn').style.display = '';
@@ -449,27 +504,15 @@
       return;
     }
     error.hidden = true;
-    try {
-      fetch('https://formsubmit.co/ajax/noorullah.mian0@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          email: em,
-          whatsapp: w || '(not given)',
-          message: m,
-          _subject: 'New SEO enquiry - Myrtle Beach',
-          _template: 'table',
-          _captcha: 'false'
-        })
-      }).catch(function () {});
-    } catch (err) {}
+    lastEm = em; lastWa = w; lastMsg = m;
+    emailState = 'sending';
+    emailPromise = sendLeadEmail(em, w, m);
+    emailPromise.then(function (ok) { emailState = ok ? 'sent' : 'failed'; if (!done.hidden) { setMailBtn(); } });
     var lines = ['Hi Noorullah! I need SEO help.', '', 'Email: ' + em];
     if (w) { lines.push('WhatsApp: ' + w); }
     lines.push('', 'Message:', m);
     var text = lines.join('\n');
     doneWa.href = 'https://wa.me/' + OWNER_WA + '?text=' + encodeURIComponent(text);
-    doneMail.href = 'mailto:' + OWNER_EMAIL + '?subject=' +
-      encodeURIComponent('SEO enquiry - Myrtle Beach') + '&body=' + encodeURIComponent(text);
     form.hidden = true;
     done.hidden = false;
     document.querySelector('#chatBody .book-btn').style.display = 'none';
