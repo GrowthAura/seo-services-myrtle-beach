@@ -449,6 +449,20 @@
       return;
     }
     error.hidden = true;
+    try {
+      fetch('https://formsubmit.co/ajax/noorullah.mian0@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: em,
+          whatsapp: w || '(not given)',
+          message: m,
+          _subject: 'New SEO enquiry - Myrtle Beach',
+          _template: 'table',
+          _captcha: 'false'
+        })
+      }).catch(function () {});
+    } catch (err) {}
     var lines = ['Hi Noorullah! I need SEO help.', '', 'Email: ' + em];
     if (w) { lines.push('WhatsApp: ' + w); }
     lines.push('', 'Message:', m);
